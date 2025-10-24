@@ -3,11 +3,19 @@
 :root {
   --background: #ffffff;
   --foreground: #171717;
+  --palestine-red: #CE1126;
+  --palestine-black: #000000;
+  --palestine-white: #FFFFFF;
+  --palestine-green: #007A3D;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
+  --color-palestine-red: var(--palestine-red);
+  --color-palestine-black: var(--palestine-black);
+  --color-palestine-white: var(--palestine-white);
+  --color-palestine-green: var(--palestine-green);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
 }
@@ -16,6 +24,10 @@
   :root {
     --background: #0a0a0a;
     --foreground: #ededed;
+    --palestine-red: #CE1126;
+    --palestine-black: #000000;
+    --palestine-white: #FFFFFF;
+    --palestine-green: #007A3D;
   }
 }
 
@@ -23,4 +35,118 @@ body {
   background: var(--background);
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
+  overflow-x: hidden;
+}
+
+/* Custom utility classes for Palestinian colors */
+.bg-palestine-red { background-color: var(--palestine-red); }
+.bg-palestine-black { background-color: var(--palestine-black); }
+.bg-palestine-white { background-color: var(--palestine-white); }
+.bg-palestine-green { background-color: var(--palestine-green); }
+
+.text-palestine-red { color: var(--palestine-red); }
+.text-palestine-black { color: var(--palestine-black); }
+.text-palestine-white { color: var(--palestine-white); }
+.text-palestine-green { color: var(--palestine-green); }
+
+.border-palestine-red { border-color: var(--palestine-red); }
+.border-palestine-black { border-color: var(--palestine-black); }
+.border-palestine-white { border-color: var(--palestine-white); }
+.border-palestine-green { border-color: var(--palestine-green); }
+
+.hover\:bg-palestine-red:hover { background-color: var(--palestine-red); }
+.hover\:bg-palestine-black:hover { background-color: var(--palestine-black); }
+.hover\:bg-palestine-white:hover { background-color: var(--palestine-white); }
+.hover\:bg-palestine-green:hover { background-color: var(--palestine-green); }
+
+/* Enhanced styling for cards and elements */
+.card {
+  @apply rounded-xl shadow-lg border border-palestine-red/20 transition-all duration-300 hover:shadow-xl;
+}
+
+.gradient-bg {
+  @apply bg-gradient-to-r from-palestine-black via-palestine-red to-palestine-green;
+}
+
+.section-title {
+  @apply text-3xl md:text-4xl font-bold text-palestine-black mb-4 relative;
+}
+
+.section-title::after {
+  content: '';
+  @apply absolute bottom-0 left-0 w-20 h-1 bg-palestine-red;
+}
+
+.btn-primary {
+  @apply bg-palestine-red text-palestine-white font-bold py-3 px-8 rounded-lg hover:bg-palestine-green transition-colors duration-300 shadow-lg;
+}
+
+.btn-secondary {
+  @apply bg-transparent border-2 border-palestine-red text-palestine-red font-bold py-3 px-8 rounded-lg hover:bg-palestine-red hover:text-palestine-white transition-colors duration-300 shadow-lg;
+}
+
+/* Animation enhancements */
+@keyframes float {
+  0% { transform: translateY(0px); }
+  50% { transform: translateY(-10px); }
+  100% { transform: translateY(0px); }
+}
+
+/* Prominent clockwise rotating border animation */
+@keyframes rotating-border {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+.prominent-logo-border {
+  position: relative;
+  border-radius: 50%;
+  overflow: visible;
+}
+
+.prominent-logo-border::before {
+  content: '';
+  position: absolute;
+  top: -6px;
+  left: -6px;
+  right: -6px;
+  bottom: -6px;
+  border-radius: 50%;
+  background: conic-gradient(
+    from 0deg,
+    var(--palestine-black) 0deg,
+    var(--palestine-black) 90deg,
+    var(--palestine-red) 90deg,
+    var(--palestine-red) 180deg,
+    var(--palestine-white) 180deg,
+    var(--palestine-white) 270deg,
+    var(--palestine-green) 270deg,
+    var(--palestine-green) 360deg
+  );
+  animation: rotating-border 8s linear infinite;
+  z-index: -1;
+  box-shadow: 0 0 10px rgba(206, 17, 38, 0.5);
+}
+
+.float-animation {
+  animation: float 6s ease-in-out infinite;
+}
+
+/* Line clamp utility */
+.line-clamp-2 {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.line-clamp-3 {
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
 }
